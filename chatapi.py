@@ -4,12 +4,11 @@ import re
 from openai import OpenAI
 from dotenv import load_dotenv
 
-# โหลด .env
+# ==============================
+# Load environment
+# ==============================
 load_dotenv()
 
-# ==============================
-# OpenAI client (Groq)
-# ==============================
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 if not GROQ_API_KEY:
     raise ValueError("❌ ไม่พบ GROQ_API_KEY ใน environment variable")
@@ -32,8 +31,7 @@ def init_chat(lang_code="th"):
     conversation_history = []
     current_order = []
 
-    if lang_code == "th":
-        system_prompt = """
+    system_prompt = """
 คุณคือผู้ช่วยสั่งอาหาร
 - ตอบกลับทุกอย่างเป็นภาษาไทย
 - หากผู้ใช้ขอคำแนะนำเมนู ให้สุ่มแนะนำ 3 เมนูจาก:
@@ -46,15 +44,6 @@ def init_chat(lang_code="th"):
 - ถ้าพิมพ์ "reset" ให้เริ่มใหม่
 - หากประโยคไม่ชัดเจน ให้ถามยืนยัน
 """
-    else:
-        system_prompt = """
-You are a food ordering assistant for a restaurant in Thailand.
-- Always reply in Thai
-- Always show orders as a numbered list (1., 2., 3.)
-- If the user types 'summary', show all orders
-- If the user types 'reset', clear all orders
-"""
-
     conversation_history.append({
         "role": "system",
         "content": system_prompt
@@ -67,17 +56,17 @@ def summarize_order():
     if not current_order:
         return "ยังไม่มีเมนูที่ถูกสั่ง"
 
-    result = ["📝 สรุปเมนูที่สั่ง:"]
+    lines = ["📝 สรุปเมนูที่สั่ง:"]
     for i, item in enumerate(current_order, 1):
-        result.append(f"{i}. {item['name']} x{item['qty']}")
-    return "\n".join(result)
+        lines.append(f"{i}. {item['name']} x{item['qty']}")
+    return "\n".join(lines)
 
 # ==============================
-# Parse Order (simple)
+# Extract order
 # ==============================
 def extract_order(text):
     """
-    ตัวอย่างที่รองรับ:
+    รองรับ:
     - ข้าวผัด 2
     - ผัดกะเพรา x3
     """
@@ -110,7 +99,7 @@ def chat_with_text(user_input, lang_code="th"):
     if text in ["สรุปเมนู", "summary"]:
         return summarize_order()
 
-    # ตรวจจับการสั่งอาหารแบบตรง ๆ
+    # ตรวจจับการสั่งอาหาร
     new_orders = extract_order(user_input)
     if new_orders:
         current_order.extend(new_orders)
@@ -137,5 +126,4 @@ def chat_with_text(user_input, lang_code="th"):
         return reply
 
     except Exception as e:
-        conversation_history.pop()
         return f"❌ เกิดข้อผิดพลาด: {e}"
