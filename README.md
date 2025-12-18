@@ -1,1 +1,18 @@
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/db3a2153-625c-4a64-ac85-ceafe6cb4a5b" />
+# 🍽️ SolvelySaid: ระบบสั่งอาหารด้วยเสียงรองรับหลายภาษา (AI Voice Ordering)
+
+**SolvelySaid** คือระบบสั่งอาหารอัจฉริยะที่ช่วยข้ามกำแพงภาษาสำหรับร้านอาหาร รองรับการสั่งด้วยเสียงหลายภาษาผ่าน AI และส่งออเดอร์เข้าครัวแบบ Real-time เป็นโปรเจกต์ Full Deployment เต็มรูปแบบชิ้นแรกที่ใช้งานได้จริง
+
+🔗 **โปรเจ็คนี้deployที่ https://solvelysaid.space/
+
+## ✨ จุดเด่นและฟีเจอร์หลัก (Key Features)
+* **Multilingual Voice Ordering:** ลูกค้าพูดสั่งอาหารในภาษาตนเองได้ (ไทย, อังกฤษ, จีน ฯลฯ) โดยใช้ **Groq API** ประมวลผลและแปลภาษาอย่างรวดเร็ว
+* **Real-time Kitchen Dashboard:** ระบบหลังบ้านสำหรับเชฟ กดดูรายการและอัปเดตสถานะ "เสิร์ฟแล้ว" ได้ทันที
+* **Secure Architecture:** แยกการทำงาน Frontend และ Backend ชัดเจน
+    * **Frontend:** HTML/CSS/JS (Deploy บน GitHub Pages)
+    * **Backend:** Python FastAPI (Deploy บน Render.com)
+    * **Security:** มีการจัดการความปลอดภัยของ API Key โดยใช้ **Environment Variables** (.env) ที่ฝั่ง Backend ป้องกันการรั่วไหลของข้อมูลสู่หน้าบ้าน
+
+## 🏆 ความสำเร็จ (Achievements)
+* **Most Complete Project Award:** ได้รับรางวัลโปรเจกต์ที่มีความสมบูรณ์ที่สุดจากสาขาวิชา
+* **Full System Deployment:** ท้าทายด้วยการ Deploy ระบบจริงทั้งหน้าบ้านและหลังบ้าน เชื่อมต่อ Domain Name สมบูรณ์
